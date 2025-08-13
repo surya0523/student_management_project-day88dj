@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Student List{% endblock %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h1 class="text-3xl font-bold text-center mb-6 text-gray-900">Student List</h1>
+    <div class="flex justify-end mb-4">
+        <a href="{% url 'student_add' %}" class="bg-green-500 text-white px-4 py-2 rounded-full shadow-md hover:bg-green-600 transition-colors duration-300">
+            <i class="fas fa-plus mr-2"></i>Add New Student
+        </a>
+    </div>
+    {% if students %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white rounded-lg shadow-md">
+                <thead class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                    <tr>
+                        <th class="py-3 px-6 text-left">Name</th>
+                        <th class="py-3 px-6 text-left">Age</th>
+                        <th class="py-3 px-6 text-left">Grade</th>
+                        <th class="py-3 px-6 text-left">Email</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-600 text-sm font-light">
+                    {% for student in students %}
+                    <tr class="border-b border-gray-200 hover:bg-gray-100">
+                        <td class="py-3 px-6 text-left whitespace-nowrap">{{ student.name }}</td>
+                        <td class="py-3 px-6 text-left">{{ student.age }}</td>
+                        <td class="py-3 px-6 text-left">{{ student.grade }}</td>
+                        <td class="py-3 px-6 text-left">{{ student.email }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-gray-500 text-lg">No students found.</p>
+    {% endif %}
+</div>
+{% endblock %}
